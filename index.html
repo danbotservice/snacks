@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beer Recommendation App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍺 Beer Recommendation App</h1>
+            <p class="subtitle">Find your perfect brew</p>
+        </header>
+
+        <!-- Step 1: Preferences -->
+        <div id="preferences-section" class="section active">
+            <h2>Tell us about your preferences</h2>
+
+            <div class="question">
+                <label>What beer style do you prefer?</label>
+                <select id="style-preference">
+                    <option value="any">Any style is fine</option>
+                    <option value="lager">Lager</option>
+                    <option value="ipa">IPA</option>
+                    <option value="stout">Stout/Porter</option>
+                    <option value="sour">Sour/Wild</option>
+                    <option value="wheat">Wheat/Hefeweizen</option>
+                    <option value="pale-ale">Pale Ale</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>What's most important to you?</label>
+                <select id="priority">
+                    <option value="balanced">Just something good</option>
+                    <option value="rare">Exclusive/rare beers</option>
+                    <option value="value">Best value (most alcohol for least money)</option>
+                    <option value="rated">Highest rated beers</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>ABV (alcohol content) preference?</label>
+                <select id="abv-preference">
+                    <option value="any">Don't care</option>
+                    <option value="low">Low (under 5%)</option>
+                    <option value="medium">Medium (5-7%)</option>
+                    <option value="high">High (over 7%)</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="goToMenuInput()">Next: Enter Beer Menu</button>
+        </div>
+
+        <!-- Step 2: Beer Menu Input -->
+        <div id="menu-section" class="section">
+            <h2>Enter the beer menu</h2>
+
+            <div id="beer-list"></div>
+
+            <div class="beer-input-form">
+                <h3>Add a beer</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Beer Name *</label>
+                        <input type="text" id="beer-name" placeholder="e.g., Pliny the Elder">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Style *</label>
+                        <select id="beer-style">
+                            <option value="lager">Lager</option>
+                            <option value="ipa">IPA</option>
+                            <option value="stout">Stout/Porter</option>
+                            <option value="sour">Sour/Wild</option>
+                            <option value="wheat">Wheat/Hefeweizen</option>
+                            <option value="pale-ale">Pale Ale</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ABV % *</label>
+                        <input type="number" id="beer-abv" placeholder="e.g., 6.5" step="0.1" min="0" max="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price $ *</label>
+                        <input type="number" id="beer-price" placeholder="e.g., 8.50" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rating (0-100)</label>
+                        <input type="number" id="beer-rating" placeholder="e.g., 95" min="0" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rarity</label>
+                        <select id="beer-rarity">
+                            <option value="common">Common</option>
+                            <option value="uncommon">Uncommon</option>
+                            <option value="rare">Rare</option>
+                            <option value="very-rare">Very Rare</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="addBeer()">Add Beer</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-outline" onclick="goToPreferences()">Back</button>
+                <button class="btn btn-primary" onclick="getRecommendation()" id="recommend-btn" disabled>Get Recommendation</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Recommendation -->
+        <div id="recommendation-section" class="section">
+            <h2>Your perfect beer</h2>
+            <div id="recommendation-result"></div>
+            <button class="btn btn-primary" onclick="startOver()">Start Over</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
